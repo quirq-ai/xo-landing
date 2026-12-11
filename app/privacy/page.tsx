@@ -8,6 +8,7 @@ import {
   List,
   Section,
   Subheading,
+  Term,
 } from "@/components/legal/legal-page";
 
 export const metadata: Metadata = {
@@ -22,7 +23,7 @@ export default function PrivacyPolicyPage() {
       eyebrow="Legal"
       title="Privacy Policy"
       effective="April 1, 2025"
-      updated="April 25, 2026"
+      updated="December 11, 2026"
     >
       <p>
         This Privacy Policy explains how XO Labs Inc (&quot;XO&quot;,
@@ -96,10 +97,16 @@ export default function PrivacyPolicyPage() {
             Launchpad.
           </li>
           <li>
-            <KeyTerm>MCP and API usage</KeyTerm> — records of API calls made
-            through the XO MCP Server, including request metadata (timestamps,
-            endpoint, model used) but not necessarily the full content of those
-            requests depending on your plan and configuration.
+            <KeyTerm>API usage</KeyTerm> — records of calls made to the XO API,
+            including request metadata (timestamps, endpoint, model used) but not
+            necessarily the full content of those requests depending on your plan
+            and configuration.
+          </li>
+          <li>
+            <KeyTerm>MCP Server usage</KeyTerm> — when an AI assistant you
+            connect, such as Claude, uses the XO MCP Server on your behalf, the
+            requests it makes and a record of each one, as described in Section
+            3.2.
           </li>
           <li>
             <KeyTerm>Usage and interaction data</KeyTerm> — pages visited,
@@ -177,7 +184,8 @@ export default function PrivacyPolicyPage() {
         </Callout>
       </Section>
 
-      <Section number={3} title="LLM Providers and Your Data">
+      <Section number={3} title="LLM Providers, AI Assistants and Your Data">
+        <Subheading>3.1 Models You Connect to XO</Subheading>
         <p>
           XO enables you to bring and connect your own LLM Provider (e.g.,
           Anthropic Claude, OpenAI GPT, Google Gemini, Meta Llama, Mistral). When
@@ -213,6 +221,114 @@ export default function PrivacyPolicyPage() {
             so and that you have disclosed this in your own privacy notices.
           </li>
         </List>
+
+        <Subheading>3.2 AI Assistants You Connect to XO (XO MCP Server)</Subheading>
+        <p>
+          You can connect an AI assistant, such as Claude, to XO through the XO
+          MCP Server at app.xo.builders/mcp. You sign in with your XO account,
+          and the assistant can then view and manage your XO Launchpad apps when
+          you ask it to. When you do so:
+        </p>
+        <List>
+          <li>
+            <KeyTerm>What we receive</KeyTerm> — the action the assistant
+            requests and the details needed to carry it out, such as app IDs and
+            names, template settings, image tags, ports and health-check paths.
+            We do not receive or request your conversations with the assistant,
+            its memory, or your files.
+          </li>
+          <li>
+            <KeyTerm>What we keep</KeyTerm> — We retain limited operational and
+            usage data associated with your use of the XO MCP Server for
+            security, support, troubleshooting, usage tracking and improvement
+            of the Services. Different categories of data are subject to
+            different retention periods:
+            <div className="mt-3">
+              <List>
+                <li>
+                  <Term>Operational logs:</Term> We record the action requested,
+                  its outcome, timestamp, associated app identifier and
+                  technical connection information, including IP address and
+                  user agent. These logs are automatically deleted after 30
+                  days.
+                </li>
+                <li>
+                  <Term>Usage records:</Term> We maintain daily counts of
+                  requests and changes made by each connected assistant for your
+                  XO account. These records allow us to display assistant usage
+                  within Launchpad and are retained until you request their
+                  deletion.
+                </li>
+                <li>
+                  <Term>Product analytics:</Term> We use PostHog to understand
+                  how the Services are used. We record which actions are
+                  performed, associated with your XO account, without including
+                  MCP request details or returned results. The following
+                  retention periods apply:
+                  <div className="mt-3">
+                    <List>
+                      <li>Logs and traces: 14 days.</li>
+                      <li>Other product analytics events: 1 year.</li>
+                    </List>
+                  </div>
+                </li>
+                <li>
+                  <Term>App activity history:</Term>{" "}
+                  Changes made by your
+                  assistant, such as deployments or configuration updates, are
+                  recorded in your app&apos;s activity history in the same manner
+                  as changes you make directly through XO.
+                </li>
+                <li>
+                  <Term>Database backups:</Term> Database backups are retained
+                  for 7 days.
+                </li>
+              </List>
+            </div>
+            <p className="mt-3">
+              We do not intentionally collect the contents of your conversations
+              with connected AI assistants, their memory or your files. We do
+              not separately retain the results returned to your assistant
+              beyond the information already stored by the Services as part of
+              their normal operation.
+            </p>
+          </li>
+          <li>
+            <KeyTerm>What we return</KeyTerm>{" "}
+            — the result of each request, such
+            as an app&apos;s status, settings, releases, domains or logs. Results
+            are sent to your assistant&apos;s provider (for Claude, Anthropic)
+            and are handled under that provider&apos;s privacy policy;
+            Anthropic&apos;s is at{" "}
+            <a
+              href="https://www.anthropic.com/legal/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#83d63a] hover:underline"
+            >
+              anthropic.com/legal/privacy
+            </a>
+            . XO has no control over how assistant providers handle this
+            information.
+          </li>
+          <li>
+            <KeyTerm>App logs</KeyTerm> — logs contain whatever your app prints,
+            which can include personal data about your own users. You decide
+            which logs the assistant reads, and you are responsible for having
+            an appropriate legal basis to share them, as described in Section
+            3.1.
+          </li>
+          <li>
+            <KeyTerm>No training or advertising</KeyTerm> — we do not use
+            information from these requests to train or fine-tune AI models,
+            sell it, or use it for advertising.
+          </li>
+          <li>
+            <KeyTerm>Disconnecting</KeyTerm>{" "}
+            — you can disconnect at any time by
+            removing XO from your assistant&apos;s connector settings.
+          </li>
+        </List>
       </Section>
 
       <Section number={4} title="How We Share Your Information">
@@ -239,6 +355,13 @@ export default function PrivacyPolicyPage() {
             Third-Party Services (Telegram, WhatsApp, Slack, GitHub, etc.),
             information necessary to operate those integrations is shared with
             the relevant platforms.
+          </li>
+          <li>
+            <KeyTerm>AI assistants.</KeyTerm>{" "}
+            When you connect an AI assistant to
+            XO, the results of the requests it makes on your behalf are shared
+            with that assistant&apos;s provider (for Claude, Anthropic), at your
+            direction. See Section 3.2.
           </li>
           <li>
             <KeyTerm>Business transfers.</KeyTerm> If XO is involved in a merger,
@@ -297,6 +420,13 @@ export default function PrivacyPolicyPage() {
             closing your account.
           </li>
           <li>
+            <KeyTerm>XO MCP Server data</KeyTerm> is kept for different periods
+            by category: operational logs for 30 days, product analytics logs
+            and traces for 14 days and other analytics events for 1 year, and
+            database backups for 7 days. Usage records are kept until you request
+            their deletion. See Section 3.2.
+          </li>
+          <li>
             <KeyTerm>Billing records</KeyTerm> are retained for as long as
             required by applicable tax and financial regulations (typically 7
             years).
@@ -323,7 +453,15 @@ export default function PrivacyPolicyPage() {
           >
             hello@xo.builders
           </a>{" "}
-          if you believe your account has been compromised.
+          if you believe your account has been compromised. To report a security
+          vulnerability in the Services, email{" "}
+          <a
+            href="mailto:hello@xo.builders"
+            className="text-[#83d63a] hover:underline"
+          >
+            hello@xo.builders
+          </a>
+          .
         </p>
       </Section>
 
