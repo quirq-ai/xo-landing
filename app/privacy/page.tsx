@@ -22,7 +22,7 @@ export default function PrivacyPolicyPage() {
     <LegalPage
       eyebrow="Legal"
       title="Privacy Policy"
-      effective="April 1, 2025"
+      effective="December 11, 2026"
       updated="December 11, 2026"
     >
       <p>
