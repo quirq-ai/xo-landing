@@ -5,6 +5,7 @@ import { FooterSection } from "@/components/landing/footer-section";
 import { PaperViews } from "@/components/whitepaper/paper-views";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://www.xo.builders/whitepaper" },
   title: "quirq: A Unit of Work for Intelligence | XO Whitepaper",
   description:
     "quirq: a unit of work for intelligence. One paper, two readers: read it as a human here, or as a machine at /ai.",
