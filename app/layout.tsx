@@ -23,6 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.xo.builders'),
   title: 'XO - Workspaces for AI Agents',
   description: 'The environment where your agents do real work, and you see exactly what that work costs and delivers.',
   generator: 'v0.app',

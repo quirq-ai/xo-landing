@@ -10,6 +10,8 @@ const productLinks = [
 ];
 
 const resourceLinks = [
+  { name: "About XO Labs", href: "/about" },
+  { name: "Press", href: "/press" },
   { name: "Whitepaper", href: "/whitepaper" },
   { name: "Documentation", href: "https://docs.xo.builders" },
   { name: "Blog", href: "/blog" },
@@ -23,8 +25,8 @@ const legalLinks = [
 
 const socialLinks = [
   { name: "Twitter", href: "https://x.com/xo_builders" },
-  { name: "GitHub", href: "https://github.com/sharmasuraj0123" },
-  { name: "LinkedIn", href: "https://linkedin.com/company/xo-builders" },
+  { name: "GitHub", href: "https://github.com/quirq-ai" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/quirqai" },
 ];
 
 export function FooterSection() {
